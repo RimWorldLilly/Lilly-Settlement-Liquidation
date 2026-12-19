@@ -1,3 +1,8 @@
+v0.2.10
+- [수정] RimWorld 1.7에 없는 Listing_Standard.BeginScrollView/EndScrollView 호출 제거
+- [수정] Widgets.BeginScrollView/EndScrollView와 Listing_Standard.Begin/End 조합으로 설정창 스크롤 구현
+- [문서] RimWorld 1.7에서 지원하지 않는 Listing_Standard 스크롤 메서드를 다시 사용하지 않도록 AI 작업 가이드 수정
+
 v0.2.9
 - [UI] 설정창 전체에 세로 스크롤을 추가해 작은 화면에서도 아래 옵션까지 접근 가능
 - [UI] 지급 화폐 직접 입력을 검색 가능한 아이템 목록 선택 UI로 교체

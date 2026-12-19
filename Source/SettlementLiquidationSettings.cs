@@ -5,6 +5,8 @@ namespace Lilly.SettlementLiquidation
 {
     public sealed class SettlementLiquidationSettings : ModSettings
     {
+        private const float MinimumScrollContentHeight = 900f;
+
         public bool EnableSettlementAbandonment = true;
         public bool EnableGravshipDeparture = true;
 
@@ -26,7 +28,6 @@ namespace Lilly.SettlementLiquidation
         public string CurrencyDefName = "Silver";
 
         private Vector2 scrollPosition;
-        private Rect scrollViewRect;
 
         public override void ExposeData()
         {
@@ -53,12 +54,14 @@ namespace Lilly.SettlementLiquidation
 
         public void DoWindowContents(Rect inRect)
         {
-            float viewWidth = Mathf.Max(0f, inRect.width - 20f);
-            if (Mathf.Abs(scrollViewRect.width - viewWidth) > 0.1f || scrollViewRect.height <= 0f)
-                scrollViewRect = new Rect(0f, 0f, viewWidth, inRect.height);
+            float contentWidth = Mathf.Max(0f, inRect.width - 16f);
+            float contentHeight = Mathf.Max(inRect.height, MinimumScrollContentHeight);
+            Rect viewRect = new Rect(0f, 0f, contentWidth, contentHeight);
+
+            Widgets.BeginScrollView(inRect, ref scrollPosition, viewRect);
 
             Listing_Standard listing = new Listing_Standard();
-            listing.BeginScrollView(inRect, ref scrollPosition, ref scrollViewRect);
+            listing.Begin(viewRect);
 
             listing.Label("LillySettlementLiquidation.SectionTriggers".Translate());
             listing.CheckboxLabeled("LillySettlementLiquidation.EnableSettlementAbandonment".Translate(), ref EnableSettlementAbandonment);
@@ -134,7 +137,9 @@ namespace Lilly.SettlementLiquidation
             }
 
             listing.Label("LillySettlementLiquidation.CurrencyInfo".Translate());
-            listing.EndScrollView(ref scrollViewRect);
+
+            listing.End();
+            Widgets.EndScrollView();
         }
     }
 }

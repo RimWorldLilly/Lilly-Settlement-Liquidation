@@ -35,7 +35,7 @@
 - Harmony patches must be applied with an explicit assembly: `harmony.PatchAll(typeof(SettlementLiquidationMod).Assembly)`. Avoid `PatchAll()` because it is obsolete, and avoid `Assembly.GetExecutingAssembly()` from the mod constructor because other Harmony patches can affect that call.
 - Payout is converted to the selected item's market value. Unpayable fractional value remains pending.
 - The default trader rate is the vanilla base sell factor (60%) combined with the item's SellPriceFactor and storyteller difficulty trade loss. It intentionally excludes trader-specific and negotiator-specific modifiers.
-- Settings use `Listing_Standard.BeginScrollView` / `EndScrollView` so all options remain accessible on short screens.
+- The settings window's scroll container must use `Widgets.BeginScrollView(outRect, ref scrollPosition, viewRect)` and `Widgets.EndScrollView()`. Draw the contents inside it with ordinary `Listing_Standard.Begin(viewRect)` / `Listing_Standard.End()`. RimWorld 1.7's `Listing_Standard` does not provide `BeginScrollView` or `EndScrollView`.
 - Payout item selection uses `Dialog_SelectLiquidationCurrency`, which lists loaded item ThingDefs with positive market value and a positive stack limit. It shows each item's icon, display label, DefName, and source mod, with text filtering and vertical scrolling.
 - Keep `CurrencyDefName` as the persisted DefName string for save compatibility. Do not revert the settings UI to raw text input.
 
