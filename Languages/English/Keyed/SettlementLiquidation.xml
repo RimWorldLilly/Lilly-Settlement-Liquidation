@@ -16,6 +16,9 @@
   <LillySettlementLiquidation.IncludeWildlife>Include wildlife and their carried items</LillySettlementLiquidation.IncludeWildlife>
   <LillySettlementLiquidation.IncludeTemporaryPawns>Include factionless temporary pawns</LillySettlementLiquidation.IncludeTemporaryPawns>
   <LillySettlementLiquidation.IncludeTemporaryMaps>Include pocket maps connected to the abandoned map</LillySettlementLiquidation.IncludeTemporaryMaps>
+  <LillySettlementLiquidation.SectionNaturalResources>Natural resources</LillySettlementLiquidation.SectionNaturalResources>
+  <LillySettlementLiquidation.IncludeNaturalRocks>Include the resource value of mineable natural rock and ore deposits</LillySettlementLiquidation.IncludeNaturalRocks>
+  <LillySettlementLiquidation.IncludeTrees>Include trees' current growth-based wood/harvest value</LillySettlementLiquidation.IncludeTrees>
   <LillySettlementLiquidation.SectionPayout>Payout</LillySettlementLiquidation.SectionPayout>
   <LillySettlementLiquidation.UseTraderBuyRate>Use vanilla base trader sell rate (60%, adjusted by item and difficulty)</LillySettlementLiquidation.UseTraderBuyRate>
   <LillySettlementLiquidation.TraderRateInfo>Trader-specific and negotiator bonuses are not included.</LillySettlementLiquidation.TraderRateInfo>

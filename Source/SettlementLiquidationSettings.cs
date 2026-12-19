@@ -18,6 +18,8 @@ namespace Lilly.SettlementLiquidation
         public bool IncludeTemporaryPawns = false;
         public bool IncludeTemporaryMaps = false;
         public bool IncludeFoggedAssets = true;
+        public bool IncludeNaturalRocks = false;
+        public bool IncludeTrees = false;
 
         public bool UseTraderBuyRate = true;
         public float CustomPayoutPercent = 100f;
@@ -39,6 +41,8 @@ namespace Lilly.SettlementLiquidation
             Scribe_Values.Look(ref IncludeTemporaryPawns, "includeTemporaryPawns", false);
             Scribe_Values.Look(ref IncludeTemporaryMaps, "includeTemporaryMaps", false);
             Scribe_Values.Look(ref IncludeFoggedAssets, "includeFoggedAssets", true);
+            Scribe_Values.Look(ref IncludeNaturalRocks, "includeNaturalRocks", false);
+            Scribe_Values.Look(ref IncludeTrees, "includeTrees", false);
             Scribe_Values.Look(ref UseTraderBuyRate, "useTraderBuyRate", true);
             Scribe_Values.Look(ref CustomPayoutPercent, "customPayoutPercent", 100f);
             Scribe_Values.Look(ref CurrencyDefName, "currencyDefName", "Silver");
@@ -68,6 +72,11 @@ namespace Lilly.SettlementLiquidation
             listing.CheckboxLabeled("LillySettlementLiquidation.IncludeWildlife".Translate(), ref IncludeWildlife);
             listing.CheckboxLabeled("LillySettlementLiquidation.IncludeTemporaryPawns".Translate(), ref IncludeTemporaryPawns);
             listing.CheckboxLabeled("LillySettlementLiquidation.IncludeTemporaryMaps".Translate(), ref IncludeTemporaryMaps);
+            listing.GapLine();
+
+            listing.Label("LillySettlementLiquidation.SectionNaturalResources".Translate());
+            listing.CheckboxLabeled("LillySettlementLiquidation.IncludeNaturalRocks".Translate(), ref IncludeNaturalRocks);
+            listing.CheckboxLabeled("LillySettlementLiquidation.IncludeTrees".Translate(), ref IncludeTrees);
             listing.GapLine();
 
             listing.Label("LillySettlementLiquidation.SectionPayout".Translate());

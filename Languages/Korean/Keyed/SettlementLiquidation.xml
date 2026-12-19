@@ -16,6 +16,9 @@
   <LillySettlementLiquidation.IncludeWildlife>야생동물 및 보유 물품 포함</LillySettlementLiquidation.IncludeWildlife>
   <LillySettlementLiquidation.IncludeTemporaryPawns>세력이 없는 임시 폰 포함</LillySettlementLiquidation.IncludeTemporaryPawns>
   <LillySettlementLiquidation.IncludeTemporaryMaps>청산 지도에 연결된 포켓 맵 포함</LillySettlementLiquidation.IncludeTemporaryMaps>
+  <LillySettlementLiquidation.SectionNaturalResources>자연 자원</LillySettlementLiquidation.SectionNaturalResources>
+  <LillySettlementLiquidation.IncludeNaturalRocks>채굴 가능한 자연 암석 및 광맥의 자원 가치 포함</LillySettlementLiquidation.IncludeNaturalRocks>
+  <LillySettlementLiquidation.IncludeTrees>나무의 현재 성장도 기준 목재/수확 가치 포함</LillySettlementLiquidation.IncludeTrees>
   <LillySettlementLiquidation.SectionPayout>지급 설정</LillySettlementLiquidation.SectionPayout>
   <LillySettlementLiquidation.UseTraderBuyRate>바닐라 상인 기본 매입 비율 사용 (60%, 아이템 및 난이도 보정)</LillySettlementLiquidation.UseTraderBuyRate>
   <LillySettlementLiquidation.TraderRateInfo>개별 상인 및 협상가 보너스는 반영하지 않습니다.</LillySettlementLiquidation.TraderRateInfo>

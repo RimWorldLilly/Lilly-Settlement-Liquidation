@@ -41,6 +41,10 @@
 - Factionless temporary pawns.
 - Connected pocket maps.
 - Terrain and fogged cells.
+- Natural rocks/resource rocks: expected value of mineable output, adjusted by mine yield difficulty and drop chance.
+- Trees: deterministic expected value of current harvest yield, adjusted by plant growth, health, and crop yield difficulty.
+
+Natural rock and tree estimates must not also be added through the ordinary building/item wealth passes. The natural-rock query traverses the map's registered things and filters natural/resource rock definitions. Tree valuation uses the plant's harvested ThingDef and mirrors `Plant.YieldNow()` without the random rounding step.
 
 The temporary-map option currently covers pocket maps whose `sourceMap` is the map being abandoned. Do not claim that it includes every independent quest/site map unless support is explicitly added.
 
