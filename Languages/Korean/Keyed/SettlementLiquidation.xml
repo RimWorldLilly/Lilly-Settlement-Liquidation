@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LillySettlementLiquidation.SettingsCategory>정착지 청산</LillySettlementLiquidation.SettingsCategory>
+  <LillySettlementLiquidation.SectionTriggers>청산 실행 시점</LillySettlementLiquidation.SectionTriggers>
+  <LillySettlementLiquidation.EnableSettlementAbandonment>정착지를 포기할 때 청산</LillySettlementLiquidation.EnableSettlementAbandonment>
+  <LillySettlementLiquidation.EnableGravshipDeparture>중력부양선으로 출발할 때 청산</LillySettlementLiquidation.EnableGravshipDeparture>
   <LillySettlementLiquidation.SectionAssets>청산 대상 자산</LillySettlementLiquidation.SectionAssets>
   <LillySettlementLiquidation.IncludePlayerBuildings>플레이어 소유 건물 포함</LillySettlementLiquidation.IncludePlayerBuildings>
   <LillySettlementLiquidation.IncludePlayerItems>플레이어 아이템 및 보관 물품 포함</LillySettlementLiquidation.IncludePlayerItems>

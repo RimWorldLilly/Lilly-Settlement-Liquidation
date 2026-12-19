@@ -5,6 +5,9 @@ namespace Lilly.SettlementLiquidation
 {
     public sealed class SettlementLiquidationSettings : ModSettings
     {
+        public bool EnableSettlementAbandonment = true;
+        public bool EnableGravshipDeparture = true;
+
         public bool IncludePlayerBuildings = true;
         public bool IncludePlayerItems = true;
         public bool IncludePlayerPawns = true;
@@ -23,6 +26,9 @@ namespace Lilly.SettlementLiquidation
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref EnableSettlementAbandonment, "enableSettlementAbandonment", true);
+            Scribe_Values.Look(ref EnableGravshipDeparture, "enableGravshipDeparture", true);
+
             Scribe_Values.Look(ref IncludePlayerBuildings, "includePlayerBuildings", true);
             Scribe_Values.Look(ref IncludePlayerItems, "includePlayerItems", true);
             Scribe_Values.Look(ref IncludePlayerPawns, "includePlayerPawns", true);
@@ -42,6 +48,11 @@ namespace Lilly.SettlementLiquidation
         {
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(inRect);
+
+            listing.Label("LillySettlementLiquidation.SectionTriggers".Translate());
+            listing.CheckboxLabeled("LillySettlementLiquidation.EnableSettlementAbandonment".Translate(), ref EnableSettlementAbandonment);
+            listing.CheckboxLabeled("LillySettlementLiquidation.EnableGravshipDeparture".Translate(), ref EnableGravshipDeparture);
+            listing.GapLine();
 
             listing.Label("LillySettlementLiquidation.SectionAssets".Translate());
             listing.CheckboxLabeled("LillySettlementLiquidation.IncludePlayerBuildings".Translate(), ref IncludePlayerBuildings);

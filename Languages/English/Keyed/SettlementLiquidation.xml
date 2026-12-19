@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LillySettlementLiquidation.SettingsCategory>Settlement Liquidation</LillySettlementLiquidation.SettingsCategory>
+  <LillySettlementLiquidation.SectionTriggers>When to liquidate</LillySettlementLiquidation.SectionTriggers>
+  <LillySettlementLiquidation.EnableSettlementAbandonment>Liquidate when abandoning a settlement</LillySettlementLiquidation.EnableSettlementAbandonment>
+  <LillySettlementLiquidation.EnableGravshipDeparture>Liquidate when departing by gravship</LillySettlementLiquidation.EnableGravshipDeparture>
   <LillySettlementLiquidation.SectionAssets>Assets to liquidate</LillySettlementLiquidation.SectionAssets>
   <LillySettlementLiquidation.IncludePlayerBuildings>Include player-owned buildings</LillySettlementLiquidation.IncludePlayerBuildings>
   <LillySettlementLiquidation.IncludePlayerItems>Include player items and stored goods</LillySettlementLiquidation.IncludePlayerItems>

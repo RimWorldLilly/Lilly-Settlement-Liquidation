@@ -7,6 +7,8 @@ namespace Lilly.SettlementLiquidation
 {
     internal static class DropPodPayoutUtility
     {
+        private const int MaxCurrencyItemsPerDelivery = 1000000;
+
         public static bool TryDropCurrency(Map map, float pendingMarketValue, out float paidMarketValue)
         {
             paidMarketValue = 0f;
@@ -14,10 +16,16 @@ namespace Lilly.SettlementLiquidation
                 return false;
 
             string defName = SettlementLiquidationMod.Settings.CurrencyDefName;
-            ThingDef currencyDef = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-            if (currencyDef == null)
+            if (string.IsNullOrWhiteSpace(defName))
             {
-                Log.Warning("[Lilly Settlement Liquidation] Currency ThingDef not found: " + defName);
+                Log.Warning("[Lilly Settlement Liquidation] Currency ThingDef name is empty.");
+                return false;
+            }
+
+            ThingDef currencyDef = DefDatabase<ThingDef>.GetNamedSilentFail(defName.Trim());
+            if (currencyDef == null || currencyDef.category != ThingCategory.Item)
+            {
+                Log.Warning("[Lilly Settlement Liquidation] Currency ThingDef is missing or is not an item: " + defName);
                 return false;
             }
 
@@ -28,7 +36,10 @@ namespace Lilly.SettlementLiquidation
                 return false;
             }
 
-            int totalCount = (int)(pendingMarketValue / unitMarketValue);
+            int totalCount = (int)System.Math.Min(
+                System.Math.Floor(pendingMarketValue / unitMarketValue),
+                MaxCurrencyItemsPerDelivery);
+
             if (totalCount <= 0)
                 return false;
 

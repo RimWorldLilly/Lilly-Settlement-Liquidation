@@ -24,9 +24,10 @@
 - `Languages/English/Keyed` and `Languages/Korean/Keyed`: UI translations.
 
 ## Design decisions
+- Normal settlement abandonment and gravship departure have independent settings.
 - Capture value before `MapParent.Abandon(bool)` removes the world object.
 - Gravship departure must be captured before `GravshipUtility.AbandonMap(Map)` destroys/forgets pawns remaining on that map.
-- The gravship prefix marks the map as already captured so the nested `MapParent.Abandon` call does not double count.
+- The gravship prefix marks the map as being abandoned; the nested `MapParent.Abandon` hook is suppressed even when gravship liquidation is disabled.
 - Normal map unloading is not liquidation.
 - Pending value is stored in a `GameComponent`, not a static field, so it persists in save games.
 - Payout is converted to the selected item's market value. Unpayable fractional value remains pending.
@@ -37,7 +38,7 @@
 - Hostile faction assets.
 - Neutral faction assets.
 - Wildlife.
-- Temporary/factionless pawns.
+- Factionless temporary pawns.
 - Connected pocket maps.
 - Terrain and fogged cells.
 

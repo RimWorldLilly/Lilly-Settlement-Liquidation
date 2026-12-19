@@ -8,12 +8,19 @@ namespace Lilly.SettlementLiquidation
 {
     internal static class SettlementLiquidationCapture
     {
-        private static readonly HashSet<Map> CapturedByGravshipPrefix = new HashSet<Map>();
+        private static readonly HashSet<Map> GravshipAbandonMapsToSkip = new HashSet<Map>();
 
         public static void CaptureBeforeGravshipAbandon(Map map)
         {
-            if (Capture(map))
-                CapturedByGravshipPrefix.Add(map);
+            if (map == null)
+                return;
+
+            // GravshipUtility calls MapParent.Abandon internally. Suppress that nested hook
+            // even when gravship liquidation itself has been disabled in the settings.
+            GravshipAbandonMapsToSkip.Add(map);
+
+            if (SettlementLiquidationMod.Settings.EnableGravshipDeparture)
+                Capture(map);
         }
 
         public static void CaptureBeforeMapParentAbandon(MapParent mapParent)
@@ -22,10 +29,17 @@ namespace Lilly.SettlementLiquidation
                 return;
 
             Map map = mapParent.Map;
-            if (CapturedByGravshipPrefix.Remove(map))
+            if (GravshipAbandonMapsToSkip.Remove(map))
                 return;
 
-            Capture(map);
+            if (SettlementLiquidationMod.Settings.EnableSettlementAbandonment)
+                Capture(map);
+        }
+
+        public static void ClearGravshipGuard(Map map)
+        {
+            if (map != null)
+                GravshipAbandonMapsToSkip.Remove(map);
         }
 
         private static bool Capture(Map map)
@@ -64,6 +78,11 @@ namespace Lilly.SettlementLiquidation
         private static void Prefix(Map map)
         {
             SettlementLiquidationCapture.CaptureBeforeGravshipAbandon(map);
+        }
+
+        private static void Postfix(Map map)
+        {
+            SettlementLiquidationCapture.ClearGravshipGuard(map);
         }
     }
 
