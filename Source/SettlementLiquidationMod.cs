@@ -11,7 +11,7 @@ namespace Lilly.SettlementLiquidation
         {
             Settings = GetSettings<SettlementLiquidationSettings>();
             Harmony harmony = new Harmony("RimWorldLilly.SettlementLiquidation");
-            harmony.PatchAll();
+            harmony.PatchAll(typeof(SettlementLiquidationMod).Assembly);
         }
 
         public override string SettingsCategory()

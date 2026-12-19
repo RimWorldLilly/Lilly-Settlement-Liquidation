@@ -9,7 +9,7 @@ namespace Lilly.SettlementLiquidation
     {
         private float pendingMarketValue;
 
-        public SettlementLiquidationGameComponent(Game game) : base(game)
+        public SettlementLiquidationGameComponent(Game game)
         {
         }
 

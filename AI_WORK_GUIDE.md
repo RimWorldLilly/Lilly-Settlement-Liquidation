@@ -30,6 +30,8 @@
 - The gravship prefix marks the map as being abandoned; the nested `MapParent.Abandon` hook is suppressed even when gravship liquidation is disabled.
 - Normal map unloading is not liquidation.
 - Pending value is stored in a `GameComponent`, not a static field, so it persists in save games.
+- The `GameComponent` subclass constructor must accept a `Game` argument for RimWorld's component creation, but do not call `base(game)`; the RimWorld 1.7 `GameComponent` base class does not expose that constructor.
+- Harmony patches must be applied with an explicit assembly: `harmony.PatchAll(typeof(SettlementLiquidationMod).Assembly)`. Avoid `PatchAll()` because it is obsolete, and avoid `Assembly.GetExecutingAssembly()` from the mod constructor because other Harmony patches can affect that call.
 - Payout is converted to the selected item's market value. Unpayable fractional value remains pending.
 - The default trader rate is the vanilla base sell factor (60%) combined with the item's SellPriceFactor and storyteller difficulty trade loss. It intentionally excludes trader-specific and negotiator-specific modifiers.
 
