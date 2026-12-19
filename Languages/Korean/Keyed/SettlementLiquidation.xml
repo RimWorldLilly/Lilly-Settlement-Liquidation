@@ -23,8 +23,14 @@
   <LillySettlementLiquidation.UseTraderBuyRate>바닐라 상인 기본 매입 비율 사용 (60%, 아이템 및 난이도 보정)</LillySettlementLiquidation.UseTraderBuyRate>
   <LillySettlementLiquidation.TraderRateInfo>개별 상인 및 협상가 보너스는 반영하지 않습니다.</LillySettlementLiquidation.TraderRateInfo>
   <LillySettlementLiquidation.CustomPayoutPercent>사용자 지정 정산 비율: {0}%</LillySettlementLiquidation.CustomPayoutPercent>
-  <LillySettlementLiquidation.CurrencyDefName>지급 화폐 ThingDef</LillySettlementLiquidation.CurrencyDefName>
-  <LillySettlementLiquidation.CurrencyInfo>아이템 ThingDef 이름을 입력하세요. 예: Silver, Gold 또는 다른 모드의 화폐.</LillySettlementLiquidation.CurrencyInfo>
+  <LillySettlementLiquidation.CurrencyDefName>지급할 아이템</LillySettlementLiquidation.CurrencyDefName>
+  <LillySettlementLiquidation.ChooseCurrency>목록에서 선택</LillySettlementLiquidation.ChooseCurrency>
+  <LillySettlementLiquidation.CurrencyInfo>아이콘과 이름을 확인해 지급할 아이템을 선택하세요. 지급 수량은 아이템의 시장 가치로 계산합니다.</LillySettlementLiquidation.CurrencyInfo>
+  <LillySettlementLiquidation.CurrencyMissing>현재 저장된 아이템을 찾을 수 없습니다: {0}</LillySettlementLiquidation.CurrencyMissing>
+  <LillySettlementLiquidation.CurrencyPickerTitle>지급 아이템 선택</LillySettlementLiquidation.CurrencyPickerTitle>
+  <LillySettlementLiquidation.CurrencySearch>검색</LillySettlementLiquidation.CurrencySearch>
+  <LillySettlementLiquidation.CurrencyNoResults>검색 조건에 맞는 지급 가능 아이템이 없습니다.</LillySettlementLiquidation.CurrencyNoResults>
+  <LillySettlementLiquidation.CurrencyCount>표시 중: {0} / 선택 가능 전체: {1}</LillySettlementLiquidation.CurrencyCount>
   <LillySettlementLiquidation.PendingAdded>청산 금액 기록: {0}. 미지급 누적액: {1}.</LillySettlementLiquidation.PendingAdded>
   <LillySettlementLiquidation.PayoutDelivered>드롭포트 지급: 시장 가치 {0}. 남은 정산액: {1}.</LillySettlementLiquidation.PayoutDelivered>
 </LanguageData>

@@ -25,6 +25,9 @@ namespace Lilly.SettlementLiquidation
         public float CustomPayoutPercent = 100f;
         public string CurrencyDefName = "Silver";
 
+        private Vector2 scrollPosition;
+        private Rect scrollViewRect;
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -50,8 +53,12 @@ namespace Lilly.SettlementLiquidation
 
         public void DoWindowContents(Rect inRect)
         {
+            float viewWidth = Mathf.Max(0f, inRect.width - 20f);
+            if (Mathf.Abs(scrollViewRect.width - viewWidth) > 0.1f || scrollViewRect.height <= 0f)
+                scrollViewRect = new Rect(0f, 0f, viewWidth, inRect.height);
+
             Listing_Standard listing = new Listing_Standard();
-            listing.Begin(inRect);
+            listing.BeginScrollView(inRect, ref scrollPosition, ref scrollViewRect);
 
             listing.Label("LillySettlementLiquidation.SectionTriggers".Translate());
             listing.CheckboxLabeled("LillySettlementLiquidation.EnableSettlementAbandonment".Translate(), ref EnableSettlementAbandonment);
@@ -97,14 +104,37 @@ namespace Lilly.SettlementLiquidation
                 listing.Label("LillySettlementLiquidation.TraderRateInfo".Translate());
             }
 
-            Rect currencyRect = listing.GetRect(30f);
-            Rect currencyLabelRect = new Rect(currencyRect.x, currencyRect.y, currencyRect.width * 0.42f, currencyRect.height);
-            Rect currencyFieldRect = new Rect(currencyRect.x + currencyRect.width * 0.44f, currencyRect.y, currencyRect.width * 0.56f, currencyRect.height);
-            Widgets.Label(currencyLabelRect, "LillySettlementLiquidation.CurrencyDefName".Translate());
-            CurrencyDefName = Widgets.TextField(currencyFieldRect, CurrencyDefName ?? "Silver");
-            listing.Label("LillySettlementLiquidation.CurrencyInfo".Translate());
+            ThingDef selectedCurrency = string.IsNullOrWhiteSpace(CurrencyDefName)
+                ? null
+                : DefDatabase<ThingDef>.GetNamedSilentFail(CurrencyDefName);
 
-            listing.End();
+            listing.Label("LillySettlementLiquidation.CurrencyDefName".Translate());
+            Rect currencyRect = listing.GetRect(38f);
+            Rect iconRect = new Rect(currencyRect.x, currencyRect.y + 2f, 34f, 34f);
+            Rect nameRect = new Rect(currencyRect.x + 42f, currencyRect.y, currencyRect.width * 0.58f, currencyRect.height);
+            Rect buttonRect = new Rect(currencyRect.xMax - 126f, currencyRect.y + 2f, 126f, 32f);
+
+            if (selectedCurrency != null)
+            {
+                Widgets.DefIcon(iconRect, selectedCurrency);
+                Widgets.Label(nameRect, selectedCurrency.LabelCap.ToString());
+            }
+            else
+            {
+                Widgets.Label(nameRect, "LillySettlementLiquidation.CurrencyMissing".Translate(CurrencyDefName ?? "Silver"));
+            }
+
+            if (Widgets.ButtonText(buttonRect, "LillySettlementLiquidation.ChooseCurrency".Translate()))
+            {
+                Find.WindowStack.Add(new Dialog_SelectLiquidationCurrency(CurrencyDefName, selected =>
+                {
+                    CurrencyDefName = selected.defName;
+                    Write();
+                }));
+            }
+
+            listing.Label("LillySettlementLiquidation.CurrencyInfo".Translate());
+            listing.EndScrollView(ref scrollViewRect);
         }
     }
 }

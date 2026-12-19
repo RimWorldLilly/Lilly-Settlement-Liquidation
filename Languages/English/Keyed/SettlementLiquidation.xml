@@ -23,8 +23,14 @@
   <LillySettlementLiquidation.UseTraderBuyRate>Use vanilla base trader sell rate (60%, adjusted by item and difficulty)</LillySettlementLiquidation.UseTraderBuyRate>
   <LillySettlementLiquidation.TraderRateInfo>Trader-specific and negotiator bonuses are not included.</LillySettlementLiquidation.TraderRateInfo>
   <LillySettlementLiquidation.CustomPayoutPercent>Custom payout: {0}%</LillySettlementLiquidation.CustomPayoutPercent>
-  <LillySettlementLiquidation.CurrencyDefName>Currency ThingDef</LillySettlementLiquidation.CurrencyDefName>
-  <LillySettlementLiquidation.CurrencyInfo>Enter an item ThingDef name, such as Silver, Gold, or a modded currency.</LillySettlementLiquidation.CurrencyInfo>
+  <LillySettlementLiquidation.CurrencyDefName>Item to deliver</LillySettlementLiquidation.CurrencyDefName>
+  <LillySettlementLiquidation.ChooseCurrency>Choose from list</LillySettlementLiquidation.ChooseCurrency>
+  <LillySettlementLiquidation.CurrencyInfo>Choose an item by its icon and display name. The number delivered is calculated from its market value.</LillySettlementLiquidation.CurrencyInfo>
+  <LillySettlementLiquidation.CurrencyMissing>The previously saved item could not be found: {0}</LillySettlementLiquidation.CurrencyMissing>
+  <LillySettlementLiquidation.CurrencyPickerTitle>Select payout item</LillySettlementLiquidation.CurrencyPickerTitle>
+  <LillySettlementLiquidation.CurrencySearch>Search</LillySettlementLiquidation.CurrencySearch>
+  <LillySettlementLiquidation.CurrencyNoResults>No eligible payout items match this search.</LillySettlementLiquidation.CurrencyNoResults>
+  <LillySettlementLiquidation.CurrencyCount>Showing: {0} / Total available: {1}</LillySettlementLiquidation.CurrencyCount>
   <LillySettlementLiquidation.PendingAdded>Liquidation recorded: {0}. Pending total: {1}.</LillySettlementLiquidation.PendingAdded>
   <LillySettlementLiquidation.PayoutDelivered>Drop-pod payout: {0} market value. Remaining: {1}.</LillySettlementLiquidation.PayoutDelivered>
 </LanguageData>

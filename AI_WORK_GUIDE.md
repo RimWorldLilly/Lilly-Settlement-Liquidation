@@ -15,7 +15,8 @@
 
 ## Source layout
 - `Source/SettlementLiquidationMod.cs`: mod entry, Harmony initialization, settings category.
-- `Source/SettlementLiquidationSettings.cs`: persisted settings and options UI.
+- `Source/SettlementLiquidationSettings.cs`: persisted settings, scrollable options UI, selected payout item.
+- `Source/Dialog_SelectLiquidationCurrency.cs`: searchable scrollable item picker for payout selection.
 - `Source/SettlementLiquidationPatches.cs`: map abandonment, gravship departure and map-generation hooks.
 - `Source/SettlementValueCalculator.cs`: asset classification and liquidation value.
 - `Source/SettlementLiquidationGameComponent.cs`: save-persistent pending value and delivery retry.
@@ -34,6 +35,9 @@
 - Harmony patches must be applied with an explicit assembly: `harmony.PatchAll(typeof(SettlementLiquidationMod).Assembly)`. Avoid `PatchAll()` because it is obsolete, and avoid `Assembly.GetExecutingAssembly()` from the mod constructor because other Harmony patches can affect that call.
 - Payout is converted to the selected item's market value. Unpayable fractional value remains pending.
 - The default trader rate is the vanilla base sell factor (60%) combined with the item's SellPriceFactor and storyteller difficulty trade loss. It intentionally excludes trader-specific and negotiator-specific modifiers.
+- Settings use `Listing_Standard.BeginScrollView` / `EndScrollView` so all options remain accessible on short screens.
+- Payout item selection uses `Dialog_SelectLiquidationCurrency`, which lists loaded item ThingDefs with positive market value and a positive stack limit. It shows each item's icon, display label, DefName, and source mod, with text filtering and vertical scrolling.
+- Keep `CurrencyDefName` as the persisted DefName string for save compatibility. Do not revert the settings UI to raw text input.
 
 ## Asset calculation options
 - Player buildings/items/pawns.
