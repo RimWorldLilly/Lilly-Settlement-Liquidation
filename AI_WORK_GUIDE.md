@@ -1,0 +1,50 @@
+# AI Work Guide — Lilly Settlement Liquidation
+
+## Project identity
+- Mod: Lilly Settlement Liquidation
+- PackageId: `RimWorldLilly.SettlementLiquidation`
+- Assembly: `LillySettlementLiquidation.dll`
+- Root namespace: `Lilly.SettlementLiquidation`
+- Target: RimWorld 1.7 / .NET 10
+- Harmony ID: `RimWorldLilly.SettlementLiquidation`
+
+## Read first
+1. This file.
+2. `README.MD`.
+3. The common rules in [RimWorldModBase README.MD](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD).
+
+## Source layout
+- `Source/SettlementLiquidationMod.cs`: mod entry, Harmony initialization, settings category.
+- `Source/SettlementLiquidationSettings.cs`: persisted settings and options UI.
+- `Source/SettlementLiquidationPatches.cs`: map abandonment, gravship departure and map-generation hooks.
+- `Source/SettlementValueCalculator.cs`: asset classification and liquidation value.
+- `Source/SettlementLiquidationGameComponent.cs`: save-persistent pending value and delivery retry.
+- `Source/DropPodPayoutUtility.cs`: payout item creation and drop-pod delivery.
+- `About/About.xml`: metadata.
+- `Languages/English/Keyed` and `Languages/Korean/Keyed`: UI translations.
+
+## Design decisions
+- Capture value before `MapParent.Abandon(bool)` removes the world object.
+- Gravship departure must be captured before `GravshipUtility.AbandonMap(Map)` destroys/forgets pawns remaining on that map.
+- The gravship prefix marks the map as already captured so the nested `MapParent.Abandon` call does not double count.
+- Normal map unloading is not liquidation.
+- Pending value is stored in a `GameComponent`, not a static field, so it persists in save games.
+- Payout is converted to the selected item's market value. Unpayable fractional value remains pending.
+- The default trader rate is the vanilla base sell factor (60%) combined with the item's SellPriceFactor and storyteller difficulty trade loss. It intentionally excludes trader-specific and negotiator-specific modifiers.
+
+## Asset calculation options
+- Player buildings/items/pawns.
+- Hostile faction assets.
+- Neutral faction assets.
+- Wildlife.
+- Temporary/factionless pawns.
+- Connected pocket maps.
+- Terrain and fogged cells.
+
+The temporary-map option currently covers pocket maps whose `sourceMap` is the map being abandoned. Do not claim that it includes every independent quest/site map unless support is explicitly added.
+
+## Validation
+- Keep all game and Harmony paths relative.
+- Do not add `RimWorldWin64_Data/Managed` or `UnityEngine.CoreModule.dll`.
+- The game install and Harmony assemblies are not available in the GitHub editing environment, so a successful build or in-game test must never be claimed without running the local Build.bat.
+- Update About version and CHANGELOG for every commit according to RimWorldModBase README.

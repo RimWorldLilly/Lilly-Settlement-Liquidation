@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Lilly Settlement Liquidation</name>
+  <author>Lilly</author>
+  <packageId>RimWorldLilly.SettlementLiquidation</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modVersion>0.1.2</modVersion>
+  <description>정착지를 떠날 때 지도 자산 가치를 정산하고, 다음 플레이어 정착지에 선택한 화폐를 드롭포트로 지급합니다.</description>
+</ModMetaData>

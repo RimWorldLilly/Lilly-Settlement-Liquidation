@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillySettlementLiquidation.SettingsCategory>Settlement Liquidation</LillySettlementLiquidation.SettingsCategory>
+  <LillySettlementLiquidation.SectionAssets>Assets to liquidate</LillySettlementLiquidation.SectionAssets>
+  <LillySettlementLiquidation.IncludePlayerBuildings>Include player-owned buildings</LillySettlementLiquidation.IncludePlayerBuildings>
+  <LillySettlementLiquidation.IncludePlayerItems>Include player items and stored goods</LillySettlementLiquidation.IncludePlayerItems>
+  <LillySettlementLiquidation.IncludePlayerPawns>Include player pawns and their market value</LillySettlementLiquidation.IncludePlayerPawns>
+  <LillySettlementLiquidation.IncludeTerrain>Include terrain and foundations</LillySettlementLiquidation.IncludeTerrain>
+  <LillySettlementLiquidation.IncludeFoggedAssets>Include assets in fogged cells</LillySettlementLiquidation.IncludeFoggedAssets>
+  <LillySettlementLiquidation.SectionAdditionalAssets>Additional assets</LillySettlementLiquidation.SectionAdditionalAssets>
+  <LillySettlementLiquidation.IncludeHostileFactionAssets>Include hostile faction assets</LillySettlementLiquidation.IncludeHostileFactionAssets>
+  <LillySettlementLiquidation.IncludeNeutralFactionAssets>Include neutral faction assets</LillySettlementLiquidation.IncludeNeutralFactionAssets>
+  <LillySettlementLiquidation.IncludeWildlife>Include wildlife and their carried items</LillySettlementLiquidation.IncludeWildlife>
+  <LillySettlementLiquidation.IncludeTemporaryPawns>Include factionless temporary pawns</LillySettlementLiquidation.IncludeTemporaryPawns>
+  <LillySettlementLiquidation.IncludeTemporaryMaps>Include pocket maps connected to the abandoned map</LillySettlementLiquidation.IncludeTemporaryMaps>
+  <LillySettlementLiquidation.SectionPayout>Payout</LillySettlementLiquidation.SectionPayout>
+  <LillySettlementLiquidation.UseTraderBuyRate>Use vanilla base trader sell rate (60%, adjusted by item and difficulty)</LillySettlementLiquidation.UseTraderBuyRate>
+  <LillySettlementLiquidation.TraderRateInfo>Trader-specific and negotiator bonuses are not included.</LillySettlementLiquidation.TraderRateInfo>
+  <LillySettlementLiquidation.CustomPayoutPercent>Custom payout: {0}%</LillySettlementLiquidation.CustomPayoutPercent>
+  <LillySettlementLiquidation.CurrencyDefName>Currency ThingDef</LillySettlementLiquidation.CurrencyDefName>
+  <LillySettlementLiquidation.CurrencyInfo>Enter an item ThingDef name, such as Silver, Gold, or a modded currency.</LillySettlementLiquidation.CurrencyInfo>
+  <LillySettlementLiquidation.PendingAdded>Liquidation recorded: {0}. Pending total: {1}.</LillySettlementLiquidation.PendingAdded>
+  <LillySettlementLiquidation.PayoutDelivered>Drop-pod payout: {0} market value. Remaining: {1}.</LillySettlementLiquidation.PayoutDelivered>
+</LanguageData>

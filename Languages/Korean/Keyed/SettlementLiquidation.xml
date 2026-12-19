@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillySettlementLiquidation.SettingsCategory>정착지 청산</LillySettlementLiquidation.SettingsCategory>
+  <LillySettlementLiquidation.SectionAssets>청산 대상 자산</LillySettlementLiquidation.SectionAssets>
+  <LillySettlementLiquidation.IncludePlayerBuildings>플레이어 소유 건물 포함</LillySettlementLiquidation.IncludePlayerBuildings>
+  <LillySettlementLiquidation.IncludePlayerItems>플레이어 아이템 및 보관 물품 포함</LillySettlementLiquidation.IncludePlayerItems>
+  <LillySettlementLiquidation.IncludePlayerPawns>플레이어 폰 및 시장 가치 포함</LillySettlementLiquidation.IncludePlayerPawns>
+  <LillySettlementLiquidation.IncludeTerrain>지형 및 기초 지형 포함</LillySettlementLiquidation.IncludeTerrain>
+  <LillySettlementLiquidation.IncludeFoggedAssets>안개가 낀 셀의 자산도 포함</LillySettlementLiquidation.IncludeFoggedAssets>
+  <LillySettlementLiquidation.SectionAdditionalAssets>추가 자산</LillySettlementLiquidation.SectionAdditionalAssets>
+  <LillySettlementLiquidation.IncludeHostileFactionAssets>적대 세력의 자산 포함</LillySettlementLiquidation.IncludeHostileFactionAssets>
+  <LillySettlementLiquidation.IncludeNeutralFactionAssets>중립 세력의 자산 포함</LillySettlementLiquidation.IncludeNeutralFactionAssets>
+  <LillySettlementLiquidation.IncludeWildlife>야생동물 및 보유 물품 포함</LillySettlementLiquidation.IncludeWildlife>
+  <LillySettlementLiquidation.IncludeTemporaryPawns>세력이 없는 임시 폰 포함</LillySettlementLiquidation.IncludeTemporaryPawns>
+  <LillySettlementLiquidation.IncludeTemporaryMaps>청산 지도에 연결된 포켓 맵 포함</LillySettlementLiquidation.IncludeTemporaryMaps>
+  <LillySettlementLiquidation.SectionPayout>지급 설정</LillySettlementLiquidation.SectionPayout>
+  <LillySettlementLiquidation.UseTraderBuyRate>바닐라 상인 기본 매입 비율 사용 (60%, 아이템 및 난이도 보정)</LillySettlementLiquidation.UseTraderBuyRate>
+  <LillySettlementLiquidation.TraderRateInfo>개별 상인 및 협상가 보너스는 반영하지 않습니다.</LillySettlementLiquidation.TraderRateInfo>
+  <LillySettlementLiquidation.CustomPayoutPercent>사용자 지정 정산 비율: {0}%</LillySettlementLiquidation.CustomPayoutPercent>
+  <LillySettlementLiquidation.CurrencyDefName>지급 화폐 ThingDef</LillySettlementLiquidation.CurrencyDefName>
+  <LillySettlementLiquidation.CurrencyInfo>아이템 ThingDef 이름을 입력하세요. 예: Silver, Gold 또는 다른 모드의 화폐.</LillySettlementLiquidation.CurrencyInfo>
+  <LillySettlementLiquidation.PendingAdded>청산 금액 기록: {0}. 미지급 누적액: {1}.</LillySettlementLiquidation.PendingAdded>
+  <LillySettlementLiquidation.PayoutDelivered>드롭포트 지급: 시장 가치 {0}. 남은 정산액: {1}.</LillySettlementLiquidation.PayoutDelivered>
+</LanguageData>
