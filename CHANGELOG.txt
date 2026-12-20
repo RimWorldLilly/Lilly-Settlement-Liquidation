@@ -1,3 +1,6 @@
+v0.2.12
+- [문서] About.xml 설명을 정착지/중력부양선 청산, 미지급 금액 저장·드롭포트 지급, 정산 비율, 자산 포함 옵션 및 계산 제한에 맞춰 한국어/영어로 상세화
+
 v0.2.10
 - [수정] RimWorld 1.7에 없는 Listing_Standard.BeginScrollView/EndScrollView 호출 제거
 - [수정] Widgets.BeginScrollView/EndScrollView와 Listing_Standard.Begin/End 조합으로 설정창 스크롤 구현
