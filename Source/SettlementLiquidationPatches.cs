@@ -10,6 +10,14 @@ namespace Lilly.SettlementLiquidation
     {
         private static readonly HashSet<Map> GravshipAbandonMapsToSkip = new HashSet<Map>();
 
+        // IsPlayerHome is narrower than player ownership: some player-faction maps,
+        // such as space-platform maps, are not configured as homes.
+        public static bool IsPlayerOwnedMap(Map map)
+        {
+            return map != null &&
+                   (map.IsPlayerHome || map.Parent?.Faction == Faction.OfPlayer);
+        }
+
         public static void CaptureBeforeGravshipAbandon(Map map)
         {
             if (map == null)
@@ -20,10 +28,10 @@ namespace Lilly.SettlementLiquidation
             GravshipAbandonMapsToSkip.Add(map);
 
             if (SettlementLiquidationMod.Settings.EnableGravshipDeparture)
-                Capture(map);
+                Capture(map, allowPlayerOwnedNonHome: true);
         }
 
-        public static void CaptureBeforeMapParentAbandon(MapParent mapParent)
+        public static void CaptureBeforeMapParentAbandon(MapParent mapParent, bool wasGravshipLaunch)
         {
             if (mapParent == null || mapParent.Map == null)
                 return;
@@ -32,6 +40,16 @@ namespace Lilly.SettlementLiquidation
             if (GravshipAbandonMapsToSkip.Remove(map))
                 return;
 
+            // Fallback for launch paths that reach MapParent.Abandon directly.
+            if (wasGravshipLaunch)
+            {
+                if (SettlementLiquidationMod.Settings.EnableGravshipDeparture)
+                    Capture(map, allowPlayerOwnedNonHome: true);
+
+                return;
+            }
+
+            // Ordinary abandonment remains restricted to player-home maps.
             if (SettlementLiquidationMod.Settings.EnableSettlementAbandonment)
                 Capture(map);
         }
@@ -42,9 +60,10 @@ namespace Lilly.SettlementLiquidation
                 GravshipAbandonMapsToSkip.Remove(map);
         }
 
-        private static bool Capture(Map map)
+        private static bool Capture(Map map, bool allowPlayerOwnedNonHome = false)
         {
-            if (map == null || !map.IsPlayerHome)
+            if (map == null ||
+                (allowPlayerOwnedNonHome ? !IsPlayerOwnedMap(map) : !map.IsPlayerHome))
                 return false;
 
             SettlementLiquidationGameComponent component = Current.Game?.GetComponent<SettlementLiquidationGameComponent>();
@@ -66,9 +85,9 @@ namespace Lilly.SettlementLiquidation
     [HarmonyPatch(typeof(MapParent), nameof(MapParent.Abandon))]
     internal static class Patch_MapParent_Abandon
     {
-        private static void Prefix(MapParent __instance)
+        private static void Prefix(MapParent __instance, bool __0)
         {
-            SettlementLiquidationCapture.CaptureBeforeMapParentAbandon(__instance);
+            SettlementLiquidationCapture.CaptureBeforeMapParentAbandon(__instance, __0);
         }
     }
 

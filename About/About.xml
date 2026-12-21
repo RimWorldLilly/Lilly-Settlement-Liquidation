@@ -9,12 +9,12 @@
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li></loadAfter>
-  <modVersion IgnoreIfNoMatchingField="True">0.2.12</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.2.13</modVersion>
   <description>정착지를 포기하거나 중력 부양선으로 출발할 때 해당 플레이어 지도에 남은 자산 가치를 계산하고, 이후 플레이어 소유 지도에 선택한 화폐를 드롭포트로 지급하는 RimWorld 1.7 모드입니다. 즉시 지급할 수 없는 정산액은 세이브 데이터에 미지급 금액으로 보관됩니다.
 
 [청산 시점 및 지급]
 • 정착지 포기와 중력 부양선 출발을 각각 독립적으로 켜거나 끌 수 있습니다. 일반 지도 언로드나 메모리 정리만으로는 청산하지 않습니다.
-• 청산 대상은 플레이어 소유 지도입니다. 중력 부양선 출발로 인한 내부 Abandon 호출은 중복 정산되지 않도록 별도 처리합니다.
+• 일반 정착지 포기는 플레이어 홈 지도를 대상으로 합니다. 중력 부양선 출발은 플레이어 세력 소유 지도도 인식하므로, 우주 플랫폼처럼 플레이어 홈으로 분류되지 않는 지도도 청산할 수 있습니다. 내부 Abandon 호출은 중복 정산되지 않도록 별도 처리합니다.
 • 계산된 정산액은 세이브의 GameComponent에 저장됩니다. 플레이어 소유 지도가 다시 존재하면 드롭포트로 화폐를 지급하고, 실제 지급한 화폐의 시장 가치만큼 잔액을 차감합니다.
 • 새 플레이어 지도가 생기면 지급을 시도하며, 미지급 잔액이 남으면 이후에도 재시도합니다. 지도에 정착지가 여러 개면 유효한 플레이어 지도 중 하나에 지급합니다.
 • 지급 화폐는 검색 가능한 선택 창에서 바닐라 및 활성 모드의 아이템 중 시장 가치가 양수이고 스택 가능한 아이템으로 선택할 수 있습니다. 기본 화폐는 은(Silver)입니다.

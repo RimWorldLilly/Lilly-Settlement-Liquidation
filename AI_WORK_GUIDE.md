@@ -27,7 +27,10 @@
 ## Design decisions
 - Normal settlement abandonment and gravship departure have independent settings.
 - Capture value before `MapParent.Abandon(bool)` removes the world object.
-- Gravship departure must be captured before `GravshipUtility.AbandonMap(Map)` destroys/forgets pawns remaining on that map.
+- Ordinary settlement abandonment remains restricted to `Map.IsPlayerHome`.
+- Gravship departure must be captured before `GravshipUtility.AbandonMap(Map)` destroys/forgets pawns remaining on that map. For this path, allow a player-faction-owned map even when `Map.IsPlayerHome` is false (for example, space-platform map parents whose defs cannot be player homes).
+- Also inspect the `wasGravshipLaunch` argument of `MapParent.Abandon(bool)` as a fallback when a launch path reaches the parent directly. Keep the HashSet guard so the utility hook and nested parent hook never double-count.
+- Payout delivery may target any player-owned map (`Map.IsPlayerHome` or `Map.Parent.Faction == Faction.OfPlayer`), not only player-home maps.
 - The gravship prefix marks the map as being abandoned; the nested `MapParent.Abandon` hook is suppressed even when gravship liquidation is disabled.
 - Normal map unloading is not liquidation.
 - Pending value is stored in a `GameComponent`, not a static field, so it persists in save games.

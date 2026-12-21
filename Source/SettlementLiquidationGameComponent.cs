@@ -47,8 +47,7 @@ namespace Lilly.SettlementLiquidation
                 return;
 
             Map map = Find.Maps.FirstOrDefault(candidate =>
-                candidate != null &&
-                candidate.IsPlayerHome &&
+                SettlementLiquidationCapture.IsPlayerOwnedMap(candidate) &&
                 candidate.listerThings != null);
 
             if (map != null)
@@ -57,7 +56,7 @@ namespace Lilly.SettlementLiquidation
 
         public void TryDeliverTo(Map map)
         {
-            if (map == null || !map.IsPlayerHome || pendingMarketValue <= 0.001f)
+            if (!SettlementLiquidationCapture.IsPlayerOwnedMap(map) || pendingMarketValue <= 0.001f)
                 return;
 
             float paidMarketValue;
