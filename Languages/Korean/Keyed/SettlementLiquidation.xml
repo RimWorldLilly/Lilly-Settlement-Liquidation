@@ -4,6 +4,15 @@
   <LillySettlementLiquidation.SectionTriggers>청산 실행 시점</LillySettlementLiquidation.SectionTriggers>
   <LillySettlementLiquidation.EnableSettlementAbandonment>정착지를 포기할 때 청산</LillySettlementLiquidation.EnableSettlementAbandonment>
   <LillySettlementLiquidation.EnableGravshipDeparture>중력부양선으로 출발할 때 청산</LillySettlementLiquidation.EnableGravshipDeparture>
+  <LillySettlementLiquidation.SectionMapTypes>지도 유형별 청산</LillySettlementLiquidation.SectionMapTypes>
+  <LillySettlementLiquidation.EnablePlayerOtherMapLiquidation>플레이어 세력 소유 기타 지도 (우주 플랫폼/특수 지도)</LillySettlementLiquidation.EnablePlayerOtherMapLiquidation>
+  <LillySettlementLiquidation.EnableHostileFactionMapLiquidation>적대 세력 소유 지도</LillySettlementLiquidation.EnableHostileFactionMapLiquidation>
+  <LillySettlementLiquidation.EnableNeutralFactionMapLiquidation>중립/우호 세력 소유 지도</LillySettlementLiquidation.EnableNeutralFactionMapLiquidation>
+  <LillySettlementLiquidation.EnableMissionMapLiquidation>미션/퀘스트 지도 (Site)</LillySettlementLiquidation.EnableMissionMapLiquidation>
+  <LillySettlementLiquidation.EnablePocketMapLiquidation>포켓 맵</LillySettlementLiquidation.EnablePocketMapLiquidation>
+  <LillySettlementLiquidation.EnableFactionlessMapLiquidation>소유 세력이 없는 지도</LillySettlementLiquidation.EnableFactionlessMapLiquidation>
+  <LillySettlementLiquidation.EnableOtherMapLiquidation>기타/모드 추가 지도 유형 (분류되지 않은 지도)</LillySettlementLiquidation.EnableOtherMapLiquidation>
+  <LillySettlementLiquidation.MapTypesInfo>정착지와 중력부양선 옵션은 위의 별도 항목을 사용합니다. 적대 세력의 건물·아이템까지 계산하려면 아래 '적대 세력의 자산 포함'도 켜세요. 연결 포켓 맵을 원본 지도와 함께 계산하는 옵션과 중복되지 않도록 처리합니다.</LillySettlementLiquidation.MapTypesInfo>
   <LillySettlementLiquidation.SectionAssets>청산 대상 자산</LillySettlementLiquidation.SectionAssets>
   <LillySettlementLiquidation.IncludePlayerBuildings>플레이어 소유 건물 포함</LillySettlementLiquidation.IncludePlayerBuildings>
   <LillySettlementLiquidation.IncludePlayerItems>플레이어 아이템 및 보관 물품 포함</LillySettlementLiquidation.IncludePlayerItems>
