@@ -32,7 +32,15 @@
 - Also inspect the `wasGravshipLaunch` argument of `MapParent.Abandon(bool)` as a fallback when a launch path reaches the parent directly. Keep the HashSet guard so the utility hook and nested parent hook never double-count.
 - Payout delivery may target any player-owned map (`Map.IsPlayerHome` or `Map.Parent.Faction == Faction.OfPlayer`), not only player-home maps.
 - The gravship prefix marks the map as being abandoned; the nested `MapParent.Abandon` hook is suppressed even when gravship liquidation is disabled.
-- Normal map unloading is not liquidation.
+- Ordinary save/load and silent map unloads (`notifyPlayer == false`) are not liquidation triggers.
+- Map-removal triggers are opt-in and run in a Prefix on `Game.DeinitAndRemoveMap(Map, bool)`, before the map is disposed. Only capture when `notifyPlayer` is true.
+- Independent map categories: player-owned non-home maps; hostile-faction maps; neutral/allied-faction maps; `Site` mission/quest maps; `PocketMapParent` maps; factionless maps; and other/unclassified map-parent types (including parentless maps).
+- Categories use OR semantics. A map can match multiple categories (for example, a factionless Site) and is captured only once.
+- Existing player-home settlement abandonment and gravship-departure hooks remain separate. A map captured by either hook must not be counted again by `DeinitAndRemoveMap`.
+- The player-owned non-home category includes space-platform/special maps that are not `IsPlayerHome`.
+- Native mission/quest detection identifies `Site`; mod-added custom map parents remain selectable through their faction category or the other/unclassified category.
+- To count assets owned by a hostile faction, `IncludeHostileFactionAssets` must also be enabled. Map-type selection and asset-owner filters are independent.
+- If `IncludeTemporaryMaps` is enabled when a source map is captured, connected pocket maps already counted in that calculation must not be valued again by their own removal hook.
 - Pending value is stored in a `GameComponent`, not a static field, so it persists in save games.
 - The `GameComponent` subclass constructor must accept a `Game` argument for RimWorld's component creation, but do not call `base(game)`; the RimWorld 1.7 `GameComponent` base class does not expose that constructor.
 - Harmony patches must be applied with an explicit assembly: `harmony.PatchAll(typeof(SettlementLiquidationMod).Assembly)`. Avoid `PatchAll()` because it is obsolete, and avoid `Assembly.GetExecutingAssembly()` from the mod constructor because other Harmony patches can affect that call.
@@ -55,7 +63,8 @@
 
 Natural rock and tree estimates must not also be added through the ordinary building/item wealth passes. The natural-rock query traverses the map's registered things and filters natural/resource rock definitions. Tree valuation uses the plant's harvested ThingDef and mirrors `Plant.YieldNow()` without the random rounding step.
 
-The temporary-map option currently covers pocket maps whose `sourceMap` is the map being abandoned. Do not claim that it includes every independent quest/site map unless support is explicitly added.
+`IncludeTemporaryMaps` covers pocket maps whose `sourceMap` is the source map being calculated. The separate pocket-map exit trigger handles independent pocket-map removals; avoid double counting when the source map already included the connected pocket map.
+- The mission/quest category identifies native `Site` map parents. Custom map-parent types remain selectable under faction or other/unclassified categories.
 
 ## Validation
 - Keep all game and Harmony paths relative.
