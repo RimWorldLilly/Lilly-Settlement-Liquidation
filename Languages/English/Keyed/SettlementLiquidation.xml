@@ -4,6 +4,15 @@
   <LillySettlementLiquidation.SectionTriggers>When to liquidate</LillySettlementLiquidation.SectionTriggers>
   <LillySettlementLiquidation.EnableSettlementAbandonment>Liquidate when abandoning a settlement</LillySettlementLiquidation.EnableSettlementAbandonment>
   <LillySettlementLiquidation.EnableGravshipDeparture>Liquidate when departing by gravship</LillySettlementLiquidation.EnableGravshipDeparture>
+  <LillySettlementLiquidation.SectionMapTypes>Liquidation by map type</LillySettlementLiquidation.SectionMapTypes>
+  <LillySettlementLiquidation.EnablePlayerOtherMapLiquidation>Other player-faction maps (space platforms/special maps)</LillySettlementLiquidation.EnablePlayerOtherMapLiquidation>
+  <LillySettlementLiquidation.EnableHostileFactionMapLiquidation>Maps owned by hostile factions</LillySettlementLiquidation.EnableHostileFactionMapLiquidation>
+  <LillySettlementLiquidation.EnableNeutralFactionMapLiquidation>Maps owned by neutral/allied factions</LillySettlementLiquidation.EnableNeutralFactionMapLiquidation>
+  <LillySettlementLiquidation.EnableMissionMapLiquidation>Mission/quest maps (Site)</LillySettlementLiquidation.EnableMissionMapLiquidation>
+  <LillySettlementLiquidation.EnablePocketMapLiquidation>Pocket maps</LillySettlementLiquidation.EnablePocketMapLiquidation>
+  <LillySettlementLiquidation.EnableFactionlessMapLiquidation>Maps without an owning faction</LillySettlementLiquidation.EnableFactionlessMapLiquidation>
+  <LillySettlementLiquidation.EnableOtherMapLiquidation>Other/mod-added map types (unclassified maps)</LillySettlementLiquidation.EnableOtherMapLiquidation>
+  <LillySettlementLiquidation.MapTypesInfo>Settlement and gravship departures use the separate options above. To count buildings and items owned by hostile factions, also enable "Include hostile faction assets" below. Connected pocket maps are protected against double counting.</LillySettlementLiquidation.MapTypesInfo>
   <LillySettlementLiquidation.SectionAssets>Assets to liquidate</LillySettlementLiquidation.SectionAssets>
   <LillySettlementLiquidation.IncludePlayerBuildings>Include player-owned buildings</LillySettlementLiquidation.IncludePlayerBuildings>
   <LillySettlementLiquidation.IncludePlayerItems>Include player items and stored goods</LillySettlementLiquidation.IncludePlayerItems>
