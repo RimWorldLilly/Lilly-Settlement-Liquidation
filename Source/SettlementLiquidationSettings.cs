@@ -5,10 +5,18 @@ namespace Lilly.SettlementLiquidation
 {
     public sealed class SettlementLiquidationSettings : ModSettings
     {
-        private const float MinimumScrollContentHeight = 900f;
+        private const float MinimumScrollContentHeight = 1150f;
 
         public bool EnableSettlementAbandonment = true;
         public bool EnableGravshipDeparture = true;
+
+        public bool EnablePlayerOtherMapLiquidation = false;
+        public bool EnableHostileFactionMapLiquidation = false;
+        public bool EnableNeutralFactionMapLiquidation = false;
+        public bool EnableMissionMapLiquidation = false;
+        public bool EnablePocketMapLiquidation = false;
+        public bool EnableFactionlessMapLiquidation = false;
+        public bool EnableOtherMapLiquidation = false;
 
         public bool IncludePlayerBuildings = true;
         public bool IncludePlayerItems = true;
@@ -34,6 +42,14 @@ namespace Lilly.SettlementLiquidation
             base.ExposeData();
             Scribe_Values.Look(ref EnableSettlementAbandonment, "enableSettlementAbandonment", true);
             Scribe_Values.Look(ref EnableGravshipDeparture, "enableGravshipDeparture", true);
+
+            Scribe_Values.Look(ref EnablePlayerOtherMapLiquidation, "enablePlayerOtherMapLiquidation", false);
+            Scribe_Values.Look(ref EnableHostileFactionMapLiquidation, "enableHostileFactionMapLiquidation", false);
+            Scribe_Values.Look(ref EnableNeutralFactionMapLiquidation, "enableNeutralFactionMapLiquidation", false);
+            Scribe_Values.Look(ref EnableMissionMapLiquidation, "enableMissionMapLiquidation", false);
+            Scribe_Values.Look(ref EnablePocketMapLiquidation, "enablePocketMapLiquidation", false);
+            Scribe_Values.Look(ref EnableFactionlessMapLiquidation, "enableFactionlessMapLiquidation", false);
+            Scribe_Values.Look(ref EnableOtherMapLiquidation, "enableOtherMapLiquidation", false);
 
             Scribe_Values.Look(ref IncludePlayerBuildings, "includePlayerBuildings", true);
             Scribe_Values.Look(ref IncludePlayerItems, "includePlayerItems", true);
@@ -66,6 +82,17 @@ namespace Lilly.SettlementLiquidation
             listing.Label("LillySettlementLiquidation.SectionTriggers".Translate());
             listing.CheckboxLabeled("LillySettlementLiquidation.EnableSettlementAbandonment".Translate(), ref EnableSettlementAbandonment);
             listing.CheckboxLabeled("LillySettlementLiquidation.EnableGravshipDeparture".Translate(), ref EnableGravshipDeparture);
+            listing.GapLine();
+
+            listing.Label("LillySettlementLiquidation.SectionMapTypes".Translate());
+            listing.CheckboxLabeled("LillySettlementLiquidation.EnablePlayerOtherMapLiquidation".Translate(), ref EnablePlayerOtherMapLiquidation);
+            listing.CheckboxLabeled("LillySettlementLiquidation.EnableHostileFactionMapLiquidation".Translate(), ref EnableHostileFactionMapLiquidation);
+            listing.CheckboxLabeled("LillySettlementLiquidation.EnableNeutralFactionMapLiquidation".Translate(), ref EnableNeutralFactionMapLiquidation);
+            listing.CheckboxLabeled("LillySettlementLiquidation.EnableMissionMapLiquidation".Translate(), ref EnableMissionMapLiquidation);
+            listing.CheckboxLabeled("LillySettlementLiquidation.EnablePocketMapLiquidation".Translate(), ref EnablePocketMapLiquidation);
+            listing.CheckboxLabeled("LillySettlementLiquidation.EnableFactionlessMapLiquidation".Translate(), ref EnableFactionlessMapLiquidation);
+            listing.CheckboxLabeled("LillySettlementLiquidation.EnableOtherMapLiquidation".Translate(), ref EnableOtherMapLiquidation);
+            listing.Label("LillySettlementLiquidation.MapTypesInfo".Translate());
             listing.GapLine();
 
             listing.Label("LillySettlementLiquidation.SectionAssets".Translate());
