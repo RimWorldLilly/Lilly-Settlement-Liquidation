@@ -11,6 +11,7 @@ namespace Lilly.SettlementLiquidation
 
         public SettlementLiquidationGameComponent(Game game)
         {
+            SettlementLiquidationCapture.ResetCaptureTracking();
         }
 
         public override void ExposeData()
