@@ -10,7 +10,7 @@
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li></loadAfter>
-  <modVersion IgnoreIfNoMatchingField="True">0.3.31</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.3.32</modVersion>
   <description><![CDATA[
 [한국어]
 Lilly Settlement Liquidation은 정착지 포기, 중력 부양선 출발 또는 사용자가 선택한 지도 제거 시점에 지도에 남은 자산 가치를 계산합니다. 계산된 금액은 세이브에 미지급 정산액으로 저장되며, 플레이어 소유 지도가 존재할 때 선택한 화폐를 드롭포트로 지급합니다.
