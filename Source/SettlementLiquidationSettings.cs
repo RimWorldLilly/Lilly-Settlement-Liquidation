@@ -34,6 +34,13 @@ namespace Lilly.SettlementLiquidation
         public bool UseTraderBuyRate = true;
         public float CustomPayoutPercent = 100f;
         public string CurrencyDefName = "Silver";
+        public int MaxCurrencyItemsPerDelivery = 1000000;
+        public int CurrencyDropRadius = 110;
+        public int DeliveryCheckIntervalTicks = 60;
+
+        private string maxCurrencyItemsBuffer = string.Empty;
+        private string currencyDropRadiusBuffer = string.Empty;
+        private string deliveryCheckIntervalBuffer = string.Empty;
 
         private Vector2 scrollPosition;
 
@@ -66,6 +73,15 @@ namespace Lilly.SettlementLiquidation
             Scribe_Values.Look(ref UseTraderBuyRate, "useTraderBuyRate", true);
             Scribe_Values.Look(ref CustomPayoutPercent, "customPayoutPercent", 100f);
             Scribe_Values.Look(ref CurrencyDefName, "currencyDefName", "Silver");
+            Scribe_Values.Look(ref MaxCurrencyItemsPerDelivery, "maxCurrencyItemsPerDelivery", 1000000);
+            Scribe_Values.Look(ref CurrencyDropRadius, "currencyDropRadius", 110);
+            Scribe_Values.Look(ref DeliveryCheckIntervalTicks, "deliveryCheckIntervalTicks", 60);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                MaxCurrencyItemsPerDelivery = Mathf.Max(1, MaxCurrencyItemsPerDelivery);
+                CurrencyDropRadius = Mathf.Clamp(CurrencyDropRadius, 1, 10000);
+                DeliveryCheckIntervalTicks = Mathf.Clamp(DeliveryCheckIntervalTicks, 1, 60000);
+            }
         }
 
         public void DoWindowContents(Rect inRect)
@@ -163,10 +179,31 @@ namespace Lilly.SettlementLiquidation
                 }));
             }
 
+            listing.Label("LillySettlementLiquidation.MaxCurrencyItemsPerDelivery".Translate(MaxCurrencyItemsPerDelivery));
+            DrawIntSetting(listing, ref MaxCurrencyItemsPerDelivery, ref maxCurrencyItemsBuffer, 1, int.MaxValue);
+            listing.Label("LillySettlementLiquidation.CurrencyDropRadius".Translate(CurrencyDropRadius));
+            DrawIntSetting(listing, ref CurrencyDropRadius, ref currencyDropRadiusBuffer, 1, 10000);
+            listing.Label("LillySettlementLiquidation.DeliveryCheckIntervalTicks".Translate(DeliveryCheckIntervalTicks));
+            DrawIntSetting(listing, ref DeliveryCheckIntervalTicks, ref deliveryCheckIntervalBuffer, 1, 60000);
+
             listing.Label("LillySettlementLiquidation.CurrencyInfo".Translate());
 
             listing.End();
             Widgets.EndScrollView();
         }
+        private static void DrawIntSetting(
+            Listing_Standard listing,
+            ref int value,
+            ref string buffer,
+            int minimum,
+            int maximum)
+        {
+            Rect row = listing.GetRect(30f);
+            if (string.IsNullOrEmpty(buffer))
+                buffer = value.ToString();
+            Widgets.TextFieldNumeric<int>(row, ref value, ref buffer, minimum, maximum);
+            value = Mathf.Clamp(value, minimum, maximum);
+        }
+
     }
 }
