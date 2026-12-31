@@ -42,4 +42,7 @@
   <LillySettlementLiquidation.CurrencyCount>표시 중: {0} / 선택 가능 전체: {1}</LillySettlementLiquidation.CurrencyCount>
   <LillySettlementLiquidation.PendingAdded>청산 금액 기록: {0}. 미지급 누적액: {1}.</LillySettlementLiquidation.PendingAdded>
   <LillySettlementLiquidation.PayoutDelivered>드롭포트 지급: 시장 가치 {0}. 남은 정산액: {1}.</LillySettlementLiquidation.PayoutDelivered>
+  <LillySettlementLiquidation.MaxCurrencyItemsPerDelivery>1회 지급 최대 화폐 수량: {0}</LillySettlementLiquidation.MaxCurrencyItemsPerDelivery>
+  <LillySettlementLiquidation.CurrencyDropRadius>드롭포트 물품 분산 반경: {0}</LillySettlementLiquidation.CurrencyDropRadius>
+  <LillySettlementLiquidation.DeliveryCheckIntervalTicks>미지급 금액 확인 간격: {0}틱</LillySettlementLiquidation.DeliveryCheckIntervalTicks>
 </LanguageData>
