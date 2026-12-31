@@ -10,7 +10,7 @@
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li></loadAfter>
-  <modVersion IgnoreIfNoMatchingField="True">0.3.24</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.3.31</modVersion>
   <description><![CDATA[
 [한국어]
 Lilly Settlement Liquidation은 정착지 포기, 중력 부양선 출발 또는 사용자가 선택한 지도 제거 시점에 지도에 남은 자산 가치를 계산합니다. 계산된 금액은 세이브에 미지급 정산액으로 저장되며, 플레이어 소유 지도가 존재할 때 선택한 화폐를 드롭포트로 지급합니다.
@@ -20,7 +20,7 @@ Lilly Settlement Liquidation은 정착지 포기, 중력 부양선 출발 또는
 • 건물, 아이템, 폰, 지형·바닥 및 선택적 자연 암석·광맥·나무 가치 계산
 • 플레이어·적대·중립 세력, 야생동물, 임시 폰 및 연결된 포켓 맵의 포함 여부 개별 설정
 • 상인 매입가 기준 또는 0~300% 사용자 지정 정산 비율
-• 검색 가능한 지급 화폐 선택, 1회 최대 수량 제한 및 미지급 잔액 재시도
+• 검색 가능한 지급 화폐 선택, 1회 최대 수량 제한 및 미지급 잔액 재시도 (최대 지급 수량, 드롭포트 분산 반경 및 지급 확인 주기 조정 가능)
 • 조용한 지도 언로드 제외 및 중복 정산 방지
 
 옵션은 Options > Mod Settings > Lilly Settlement Liquidation에서 설정합니다. Harmony가 필요합니다.
@@ -33,7 +33,7 @@ Features:
 • Valuation of buildings, items, pawns, terrain/floors, and optional natural rocks, mineables, and trees
 • Separate inclusion controls for player, hostile, and neutral assets, wildlife, temporary pawns, and connected pocket maps
 • Trader-buy-rate or custom 0–300% payout rate
-• Searchable currency picker, per-delivery item cap, and retry of unpaid balances
+• Searchable currency picker, per-delivery item cap, and retry of unpaid balances (maximum quantity, drop-pod scatter radius, and payout check interval are configurable)
 • Silent map unloads are ignored and duplicate liquidation is prevented
 
 Configure the mod in Options > Mod Settings > Lilly Settlement Liquidation. Harmony is required.
