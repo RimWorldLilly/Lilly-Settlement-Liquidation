@@ -36,7 +36,7 @@ namespace Lilly.SettlementLiquidation
         {
             base.GameComponentTick();
 
-            if (Find.TickManager == null || Find.TickManager.TicksGame % 60 != 0 || pendingMarketValue <= 0.001f)
+            if (Find.TickManager == null || Find.TickManager.TicksGame % Math.Max(1, SettlementLiquidationMod.Settings.DeliveryCheckIntervalTicks) != 0 || pendingMarketValue <= 0.001f)
                 return;
 
             TryDeliverToAnyPlayerMap();
