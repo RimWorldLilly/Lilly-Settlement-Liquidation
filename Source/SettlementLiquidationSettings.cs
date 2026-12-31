@@ -5,7 +5,7 @@ namespace Lilly.SettlementLiquidation
 {
     public sealed class SettlementLiquidationSettings : ModSettings
     {
-        private const float MinimumScrollContentHeight = 1150f;
+        private const float MinimumScrollContentHeight = 1300f;
 
         public bool EnableSettlementAbandonment = true;
         public bool EnableGravshipDeparture = true;
