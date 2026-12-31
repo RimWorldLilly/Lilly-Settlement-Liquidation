@@ -7,8 +7,6 @@ namespace Lilly.SettlementLiquidation
 {
     internal static class DropPodPayoutUtility
     {
-        private const int MaxCurrencyItemsPerDelivery = 1000000;
-
         public static bool TryDropCurrency(Map map, float pendingMarketValue, out float paidMarketValue)
         {
             paidMarketValue = 0f;
@@ -38,7 +36,7 @@ namespace Lilly.SettlementLiquidation
 
             int totalCount = (int)System.Math.Min(
                 System.Math.Floor(pendingMarketValue / unitMarketValue),
-                MaxCurrencyItemsPerDelivery);
+                SettlementLiquidationMod.Settings.MaxCurrencyItemsPerDelivery);
 
             if (totalCount <= 0)
                 return false;
@@ -61,7 +59,7 @@ namespace Lilly.SettlementLiquidation
                 dropCenter,
                 map,
                 groups,
-                110,
+                SettlementLiquidationMod.Settings.CurrencyDropRadius,
                 false,
                 false,
                 true,
