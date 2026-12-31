@@ -42,4 +42,7 @@
   <LillySettlementLiquidation.CurrencyCount>Showing: {0} / Total available: {1}</LillySettlementLiquidation.CurrencyCount>
   <LillySettlementLiquidation.PendingAdded>Liquidation recorded: {0}. Pending total: {1}.</LillySettlementLiquidation.PendingAdded>
   <LillySettlementLiquidation.PayoutDelivered>Drop-pod payout: {0} market value. Remaining: {1}.</LillySettlementLiquidation.PayoutDelivered>
+  <LillySettlementLiquidation.MaxCurrencyItemsPerDelivery>Maximum currency items per delivery: {0}</LillySettlementLiquidation.MaxCurrencyItemsPerDelivery>
+  <LillySettlementLiquidation.CurrencyDropRadius>Drop-pod scattering radius: {0}</LillySettlementLiquidation.CurrencyDropRadius>
+  <LillySettlementLiquidation.DeliveryCheckIntervalTicks>Pending payout check interval: {0} ticks</LillySettlementLiquidation.DeliveryCheckIntervalTicks>
 </LanguageData>
